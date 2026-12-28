@@ -711,34 +711,26 @@ class _StaffFormScreenState extends State<StaffFormScreen> {
           TextFormField(
             controller: _nameCtrl,
             textCapitalization: TextCapitalization.words,
-            decoration: const InputDecoration(labelText: 'Full Name *'),
-            validator: (v) =>
-                (v == null || v.trim().isEmpty) ? 'Name is required' : null,
+            decoration: const InputDecoration(labelText: 'Full Name'),
           ),
           const SizedBox(height: 10),
           TextFormField(
             controller: _fatherCtrl,
             textCapitalization: TextCapitalization.words,
-            decoration: const InputDecoration(labelText: "Father's Name *"),
-            validator: (v) => (v == null || v.trim().isEmpty)
-                ? "Father's name is required"
-                : null,
+            decoration: const InputDecoration(labelText: "Father's Name"),
           ),
           const SizedBox(height: 10),
           TextFormField(
             controller: _motherCtrl,
             textCapitalization: TextCapitalization.words,
-            decoration: const InputDecoration(labelText: "Mother's Name *"),
-            validator: (v) => (v == null || v.trim().isEmpty)
-                ? "Mother's name is required"
-                : null,
+            decoration: const InputDecoration(labelText: "Mother's Name"),
           ),
           const SizedBox(height: 10),
           TextFormField(
             controller: _dobCtrl,
             readOnly: true,
             decoration: const InputDecoration(
-              labelText: 'Date of Birth *',
+              labelText: 'Date of Birth',
               suffixIcon: Icon(Icons.calendar_today, size: 18),
             ),
             onTap: () async {
@@ -749,20 +741,15 @@ class _StaffFormScreenState extends State<StaffFormScreen> {
                 _dobCtrl.text = _fmtDate(d);
               });
             },
-            validator: (v) => (v == null || v.isEmpty)
-                ? 'Date of birth is required'
-                : null,
           ),
           const SizedBox(height: 10),
           DropdownButtonFormField<String>(
             initialValue: _gender.isEmpty ? null : _gender,
-            decoration: const InputDecoration(labelText: 'Gender *'),
+            decoration: const InputDecoration(labelText: 'Gender'),
             items: StaffModel.genders
                 .map((g) => DropdownMenuItem(value: g, child: Text(g)))
                 .toList(),
             onChanged: (v) => setState(() => _gender = v ?? ''),
-            validator: (v) =>
-                (v == null || v.isEmpty) ? 'Gender is required' : null,
           ),
           const SizedBox(height: 10),
           DropdownButtonFormField<String>(
@@ -888,10 +875,10 @@ class _StaffFormScreenState extends State<StaffFormScreen> {
               LengthLimitingTextInputFormatter(10),
             ],
             decoration:
-                const InputDecoration(labelText: 'Mobile No. 1 *'),
+                const InputDecoration(labelText: 'Mobile No. 1'),
             validator: (v) {
               final t = (v ?? '').trim();
-              if (t.isEmpty) return 'Mobile number is required';
+              if (t.isEmpty) return null;
               if (t.length != 10) return 'Enter a 10-digit number';
               return null;
             },
@@ -905,7 +892,7 @@ class _StaffFormScreenState extends State<StaffFormScreen> {
               LengthLimitingTextInputFormatter(10),
             ],
             decoration:
-                const InputDecoration(labelText: 'Mobile No. 2 (optional)'),
+                const InputDecoration(labelText: 'Mobile No. 2'),
           ),
         ],
       ),
@@ -994,47 +981,42 @@ class _StaffFormScreenState extends State<StaffFormScreen> {
           DropdownButtonFormField<String>(
             initialValue:
                 _pickedGroup?.label,
-            decoration: const InputDecoration(labelText: 'Category *'),
+            decoration: const InputDecoration(labelText: 'Category'),
             items: StaffGroup.values
                 .map((g) =>
                     DropdownMenuItem(value: g.label, child: Text(g.label)))
                 .toList(),
             onChanged: (v) => setState(() {
-              _pickedGroup = StaffGroup.values.firstWhere(
-                (g) => g.label == v,
-                orElse: () => StaffGroup.mahendargarh,
-              );
+              _pickedGroup = v == null
+                  ? null
+                  : StaffGroup.values.firstWhere(
+                      (g) => g.label == v,
+                      orElse: () => StaffGroup.mahendargarh,
+                    );
             }),
-            validator: (v) =>
-                (v == null || v.isEmpty) ? 'Category is required' : null,
           ),
           const SizedBox(height: 10),
           TextFormField(
             controller: _designationCtrl,
             textCapitalization: TextCapitalization.words,
             decoration:
-                const InputDecoration(labelText: 'Designation *'),
-            validator: (v) => (v == null || v.trim().isEmpty)
-                ? 'Designation is required'
-                : null,
+                const InputDecoration(labelText: 'Designation'),
           ),
           const SizedBox(height: 10),
           TextFormField(
             controller: _staffIdCtrl,
             decoration:
-                const InputDecoration(labelText: 'Staff ID (optional)'),
+                const InputDecoration(labelText: 'Staff ID'),
           ),
           const SizedBox(height: 10),
           DropdownButtonFormField<String>(
             initialValue: _course.isEmpty ? null : _course,
             decoration:
-                const InputDecoration(labelText: 'Name of Course *'),
+                const InputDecoration(labelText: 'Name of Course'),
             items: StaffModel.courses
                 .map((c) => DropdownMenuItem(value: c, child: Text(c)))
                 .toList(),
             onChanged: (v) => setState(() => _course = v ?? ''),
-            validator: (v) =>
-                (v == null || v.isEmpty) ? 'Course is required' : null,
           ),
           const SizedBox(height: 10),
           if (_canViewSalary)
@@ -1044,14 +1026,14 @@ class _StaffFormScreenState extends State<StaffFormScreen> {
               inputFormatters: [
                 FilteringTextInputFormatter.allow(RegExp(r'[0-9.]')),
               ],
-              decoration: const InputDecoration(labelText: 'Salary (optional)'),
+              decoration: const InputDecoration(labelText: 'Salary'),
             ),
           if (_canViewSalary) const SizedBox(height: 10),
           TextFormField(
             controller: _joiningCtrl,
             readOnly: true,
             decoration: const InputDecoration(
-              labelText: 'Date of Joining *',
+              labelText: 'Date of Joining',
               suffixIcon: Icon(Icons.calendar_today, size: 18),
             ),
             onTap: () async {
@@ -1062,16 +1044,13 @@ class _StaffFormScreenState extends State<StaffFormScreen> {
                 _joiningCtrl.text = _fmtDate(d);
               });
             },
-            validator: (v) => (v == null || v.isEmpty)
-                ? 'Date of joining is required'
-                : null,
           ),
           const SizedBox(height: 10),
           TextFormField(
             controller: _relievingCtrl,
             readOnly: true,
             decoration: const InputDecoration(
-              labelText: 'Date of Relieving (optional)',
+              labelText: 'Date of Relieving',
               suffixIcon: Icon(Icons.calendar_today, size: 18),
             ),
             onTap: () async {
