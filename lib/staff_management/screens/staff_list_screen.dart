@@ -297,8 +297,10 @@ class _StaffTabState extends State<_StaffTab> {
     });
   }
 
-  String _initial(String name) =>
-      name.isEmpty ? '?' : name.trim().characters.first.toUpperCase();
+  String _initial(String name) {
+    final t = name.trim();
+    return t.isEmpty ? '?' : t.characters.first.toUpperCase();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -731,7 +733,7 @@ class _TableRow extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(staff.name,
+                    Text(staff.name.isEmpty ? '(no name)' : staff.name,
                         overflow: TextOverflow.ellipsis,
                         maxLines: 1,
                         style: const TextStyle(
@@ -905,7 +907,7 @@ class _StaffCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(staff.name,
+                  Text(staff.name.isEmpty ? '(no name)' : staff.name,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                           fontWeight: FontWeight.w700, fontSize: 15)),
