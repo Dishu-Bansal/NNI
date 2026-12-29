@@ -10,6 +10,7 @@ import '../../widgets/app_drawer.dart';
 import '../../widgets/pagination_bar.dart';
 import '../models/receipt_model.dart';
 import '../services/firebase_fees_service.dart';
+import '../widgets/delete_receipt_dialog.dart';
 import 'receipt_form_screen.dart';
 import 'student_fees_detail_screen.dart';
 
@@ -779,6 +780,23 @@ class _ReceiptsTabState extends State<_ReceiptsTab> {
     }
   }
 
+  Future<void> _deleteReceipt(BuildContext context, ReceiptModel r) async {
+    final ok = await confirmDeleteReceipt(context, r);
+    if (!ok || !context.mounted) return;
+    try {
+      await widget.service.deleteReceipt(r);
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Receipt deleted')),
+      );
+    } catch (e) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Could not delete receipt: $e')),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return StreamBuilder<List<ReceiptModel>>(
@@ -881,6 +899,13 @@ class _ReceiptsTabState extends State<_ReceiptsTab> {
                         fontSize: 15,
                         fontWeight: FontWeight.w800,
                         color: Color(0xFF2E7D32))),
+                IconButton(
+                  onPressed: () => _deleteReceipt(context, r),
+                  icon: const Icon(Icons.delete_outline,
+                      size: 18, color: Colors.red),
+                  tooltip: 'Delete receipt',
+                  visualDensity: VisualDensity.compact,
+                ),
               ]),
             );
           },

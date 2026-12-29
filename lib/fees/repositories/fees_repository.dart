@@ -21,6 +21,10 @@ abstract class FeesRepository {
     String photoUrl,
   });
 
+  /// Deletes [receipt] and writes an audit log entry. Pending/paid figures
+  /// are derived from the receipts collection, so they adjust on their own.
+  Future<void> deleteReceipt(ReceiptModel receipt);
+
   /// Uploads a receipt photo and returns its download URL.
   Future<String> uploadReceiptPhoto(Uint8List bytes, String fileName);
 }

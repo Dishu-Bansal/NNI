@@ -118,6 +118,39 @@ class FirebaseFeesService implements FeesRepository {
   }
 
   @override
+  Future<void> deleteReceipt(ReceiptModel receipt) async {
+    final id = receipt.id;
+    if (id == null || id.isEmpty) {
+      throw StateError('Cannot delete a receipt without an id');
+    }
+
+    await _db.collection(_receipts).doc(id).delete();
+
+    // Best-effort photo cleanup: the document is already gone, so a storage
+    // failure (missing file, rules, offline) must not fail the delete.
+    if (receipt.photoUrl.trim().isNotEmpty) {
+      try {
+        await _storage.refFromURL(receipt.photoUrl).delete();
+      } catch (_) {
+        // Ignore — the receipt itself is deleted.
+      }
+    }
+
+    final now = DateTime.now();
+    await _db.collection(_receiptLogs).add(ReceiptLog(
+      receiptNumber: receipt.receiptNumber.trim(),
+      studentName: receipt.studentName,
+      action: 'delete',
+      changedBy: _currentUser,
+      detail: 'Deleted receipt ${receipt.receiptNumber.trim()}'
+          '${receipt.studentName.isNotEmpty ? ' for ${receipt.studentName}' : ''}'
+          ' — ₹${receipt.amount.toStringAsFixed(0)} (${receipt.mode})'
+          '${receipt.allocations.isNotEmpty ? ' → ${receipt.allocations.map((a) => '${a.type}: ${a.amount.toStringAsFixed(0)}').join(', ')}' : ''}',
+      timestamp: now,
+    ).toFirestore());
+  }
+
+  @override
   Future<String> uploadReceiptPhoto(Uint8List bytes, String fileName) async {
     final ref = _storage.ref('receipts/$fileName');
     await ref.putData(bytes);

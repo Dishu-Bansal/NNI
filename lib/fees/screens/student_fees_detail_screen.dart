@@ -5,6 +5,7 @@ import '../../student_management/models/student_model.dart';
 import '../models/receipt_model.dart';
 import '../repositories/fees_repository.dart';
 import '../services/firebase_fees_service.dart';
+import '../widgets/delete_receipt_dialog.dart';
 
 /// Fees view for one student: original fees at creation, each receipt, and
 /// the current pending amount per fee type.
@@ -206,6 +207,14 @@ class StudentFeesDetailScreen extends StatelessWidget {
                                       fontSize: 14,
                                       fontWeight: FontWeight.w800,
                                       color: Color(0xFF2E7D32))),
+                              IconButton(
+                                onPressed: () =>
+                                    _deleteReceipt(context, r),
+                                icon: const Icon(Icons.delete_outline,
+                                    size: 18, color: Colors.red),
+                                tooltip: 'Delete receipt',
+                                visualDensity: VisualDensity.compact,
+                              ),
                             ]),
                             const SizedBox(height: 4),
                             Text(
@@ -331,6 +340,23 @@ class StudentFeesDetailScreen extends StatelessWidget {
       if (f.type == type) return f.amount;
     }
     return 0;
+  }
+
+  Future<void> _deleteReceipt(BuildContext context, ReceiptModel r) async {
+    final ok = await confirmDeleteReceipt(context, r);
+    if (!ok || !context.mounted) return;
+    try {
+      await FirebaseFeesService().deleteReceipt(r);
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Receipt deleted')),
+      );
+    } catch (e) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Could not delete receipt: $e')),
+      );
+    }
   }
 
   Future<void> _openPhoto(BuildContext context, String url) async {
