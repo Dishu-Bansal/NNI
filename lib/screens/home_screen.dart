@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../access/app_session.dart';
 import '../access/session_service.dart';
 import '../fees/screens/fees_management_screen.dart';
+import '../partner_management/screens/partner_list_screen.dart';
 import '../staff_management/screens/staff_list_screen.dart';
 import '../student_management/screens/student_list_screen.dart';
 import '../widgets/app_drawer.dart';
@@ -21,6 +22,29 @@ class _HomeScreenState extends State<HomeScreen> {
   final _sessionService = SessionService();
   late final Stream<AppSession?> _sessionStream =
       _sessionService.watchSession();
+
+  /// One module entry on the landing page.
+  Widget _moduleButton({
+    required BuildContext context,
+    required IconData icon,
+    required String label,
+    required Widget destination,
+  }) {
+    return SizedBox(
+      width: double.infinity,
+      child: FilledButton.icon(
+        onPressed: () => Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(builder: (_) => destination),
+        ),
+        icon: Icon(icon),
+        label: Text(label),
+        style: FilledButton.styleFrom(
+          padding: const EdgeInsets.symmetric(vertical: 14),
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -42,6 +66,37 @@ class _HomeScreenState extends State<HomeScreen> {
         final showStudents = session.canAccessStudents;
         final showFees = session.canAccessFees;
         final showStaff = session.canAccessStaff;
+        final showPartners = session.canAccessPartners;
+        final modules = <Widget>[
+          if (showStudents)
+            _moduleButton(
+              context: context,
+              icon: Icons.people_outline,
+              label: 'Student Management',
+              destination: const StudentListScreen(),
+            ),
+          if (showFees)
+            _moduleButton(
+              context: context,
+              icon: Icons.receipt_long_outlined,
+              label: 'Fees Management',
+              destination: const FeesManagementScreen(),
+            ),
+          if (showStaff)
+            _moduleButton(
+              context: context,
+              icon: Icons.badge_outlined,
+              label: 'Staff Management',
+              destination: const StaffListScreen(),
+            ),
+          if (showPartners)
+            _moduleButton(
+              context: context,
+              icon: Icons.handshake_outlined,
+              label: 'Partner Management',
+              destination: const PartnerListScreen(),
+            ),
+        ];
         return Scaffold(
           appBar: AppBar(title: const Text('NNI')),
           drawer: const AppDrawer(),
@@ -67,58 +122,11 @@ class _HomeScreenState extends State<HomeScreen> {
                         TextStyle(fontSize: 14, color: Colors.grey.shade600),
                   ),
                   const SizedBox(height: 28),
-                  if (showStudents)
-                    SizedBox(
-                      width: double.infinity,
-                      child: FilledButton.icon(
-                        onPressed: () => Navigator.pushReplacement(
-                          context,
-                          MaterialPageRoute(
-                              builder: (_) => const StudentListScreen()),
-                        ),
-                        icon: const Icon(Icons.people_outline),
-                        label: const Text('Student Management'),
-                        style: FilledButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(vertical: 14),
-                        ),
-                      ),
-                    ),
-                  if (showStudents && showFees) const SizedBox(height: 12),
-                  if (showFees)
-                    SizedBox(
-                      width: double.infinity,
-                      child: FilledButton.icon(
-                        onPressed: () => Navigator.pushReplacement(
-                          context,
-                          MaterialPageRoute(
-                              builder: (_) => const FeesManagementScreen()),
-                        ),
-                        icon: const Icon(Icons.receipt_long_outlined),
-                        label: const Text('Fees Management'),
-                        style: FilledButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(vertical: 14),
-                        ),
-                      ),
-                    ),
-                  if ((showStudents || showFees) && showStaff)
-                    const SizedBox(height: 12),
-                  if (showStaff)
-                    SizedBox(
-                      width: double.infinity,
-                      child: FilledButton.icon(
-                        onPressed: () => Navigator.pushReplacement(
-                          context,
-                          MaterialPageRoute(
-                              builder: (_) => const StaffListScreen()),
-                        ),
-                        icon: const Icon(Icons.badge_outlined),
-                        label: const Text('Staff Management'),
-                        style: FilledButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(vertical: 14),
-                        ),
-                      ),
-                    ),
-                  if (!showStudents && !showFees && !showStaff) ...[
+                  for (var i = 0; i < modules.length; i++) ...[
+                    if (i > 0) const SizedBox(height: 12),
+                    modules[i],
+                  ],
+                  if (modules.isEmpty) ...[
                     const SizedBox(height: 8),
                     Text(
                       'You currently have no module access.\nPlease contact the admin.',

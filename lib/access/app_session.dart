@@ -18,6 +18,7 @@ class AppSession {
   final bool canAccessStudents;
   final bool canAccessFees;
   final bool canAccessStaff;
+  final bool canAccessPartners;
   final bool canViewStaffSalary;
   final bool canViewTotalPending;
 
@@ -28,6 +29,7 @@ class AppSession {
     required this.canAccessStudents,
     required this.canAccessFees,
     required this.canAccessStaff,
+    required this.canAccessPartners,
     required this.canViewStaffSalary,
     required this.canViewTotalPending,
   });
@@ -40,6 +42,7 @@ class AppUser {
   final bool canAccessStudents;
   final bool canAccessFees;
   final bool canAccessStaff;
+  final bool canAccessPartners;
   final bool canViewStaffSalary;
   final bool canViewTotalPending;
 
@@ -49,6 +52,7 @@ class AppUser {
     required this.canAccessStudents,
     required this.canAccessFees,
     required this.canAccessStaff,
+    required this.canAccessPartners,
     required this.canViewStaffSalary,
     required this.canViewTotalPending,
   });
@@ -61,6 +65,7 @@ class AppUser {
       canAccessStudents: d['canAccessStudents'] ?? true,
       canAccessFees: d['canAccessFees'] ?? true,
       canAccessStaff: d['canAccessStaff'] ?? true,
+      canAccessPartners: d['canAccessPartners'] ?? true,
       canViewStaffSalary:
           d['canViewStaffSalary'] as bool? ?? isSalaryDefaultAllowEmail(email),
       canViewTotalPending: d['canViewTotalPending'] ?? false,
