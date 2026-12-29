@@ -6,6 +6,7 @@ import '../access/app_session.dart';
 import '../access/screens/access_management_screen.dart';
 import '../access/session_service.dart';
 import '../fees/screens/fees_management_screen.dart';
+import '../partner_management/screens/partner_list_screen.dart';
 import '../screens/home_screen.dart';
 import '../staff_management/screens/staff_list_screen.dart';
 import '../student_management/screens/student_list_screen.dart';
@@ -63,6 +64,7 @@ class _AppDrawerState extends State<AppDrawer> {
         final showStudents = session == null || session.canAccessStudents;
         final showFees = session == null || session.canAccessFees;
         final showStaff = session == null || session.canAccessStaff;
+        final showPartners = session == null || session.canAccessPartners;
         return Drawer(
           child: ListView(
             padding: EdgeInsets.zero,
@@ -131,6 +133,16 @@ class _AppDrawerState extends State<AppDrawer> {
                     context,
                     MaterialPageRoute(
                         builder: (_) => const StaffListScreen()),
+                  ),
+                ),
+              if (showPartners)
+                ListTile(
+                  leading: const Icon(Icons.handshake_outlined),
+                  title: const Text('Partner Management'),
+                  onTap: () => Navigator.pushReplacement(
+                    context,
+                    MaterialPageRoute(
+                        builder: (_) => const PartnerListScreen()),
                   ),
                 ),
               if (session?.isAdmin == true)

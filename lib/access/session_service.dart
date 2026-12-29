@@ -24,12 +24,13 @@ class SessionService {
   final FirebaseFirestore _db = FirebaseFirestore.instance;
   static const _collection = 'users';
 
-  /// Defaults for brand-new accounts: student + fees + staff modules
-  /// allowed, staff salary and total pending fees hidden (except the
-  /// salary-exception accounts in [isSalaryDefaultAllowEmail]).
+  /// Defaults for brand-new accounts: student + fees + staff + partner
+  /// modules allowed, staff salary and total pending fees hidden (except
+  /// the salary-exception accounts in [isSalaryDefaultAllowEmail]).
   static const bool _defaultStudents = true;
   static const bool _defaultFees = true;
   static const bool _defaultStaff = true;
+  static const bool _defaultPartners = true;
   static const bool _defaultSalary = false;
   static const bool _defaultPending = false;
 
@@ -46,6 +47,7 @@ class SessionService {
           canAccessStudents: true,
           canAccessFees: true,
           canAccessStaff: true,
+          canAccessPartners: true,
           canViewStaffSalary: true,
           canViewTotalPending: true,
         ));
@@ -62,6 +64,7 @@ class SessionService {
           var students = _defaultStudents;
           var fees = _defaultFees;
           var staff = _defaultStaff;
+          var partners = _defaultPartners;
           var salary = isSalaryDefaultAllowEmail(email) ? true : _defaultSalary;
           var pending = _defaultPending;
           String? seedDocId;
@@ -75,6 +78,7 @@ class SessionService {
             students = s['canAccessStudents'] as bool? ?? students;
             fees = s['canAccessFees'] as bool? ?? fees;
             staff = s['canAccessStaff'] as bool? ?? staff;
+            partners = s['canAccessPartners'] as bool? ?? partners;
             salary = s['canViewStaffSalary'] as bool? ?? salary;
             pending = s['canViewTotalPending'] as bool? ?? pending;
             seedDocId = seed.docs.first.id;
@@ -85,6 +89,7 @@ class SessionService {
             'canAccessStudents': students,
             'canAccessFees': fees,
             'canAccessStaff': staff,
+            'canAccessPartners': partners,
             'canViewStaffSalary': salary,
             'canViewTotalPending': pending,
             'createdAt': now,
@@ -103,6 +108,7 @@ class SessionService {
             canAccessStudents: students,
             canAccessFees: fees,
             canAccessStaff: staff,
+            canAccessPartners: partners,
             canViewStaffSalary: salary,
             canViewTotalPending: pending,
           );
@@ -115,6 +121,7 @@ class SessionService {
           canAccessStudents: d['canAccessStudents'] ?? _defaultStudents,
           canAccessFees: d['canAccessFees'] ?? _defaultFees,
           canAccessStaff: d['canAccessStaff'] ?? _defaultStaff,
+          canAccessPartners: d['canAccessPartners'] ?? _defaultPartners,
           canViewStaffSalary: d['canViewStaffSalary'] as bool? ??
               (isSalaryDefaultAllowEmail(email) ? true : _defaultSalary),
           canViewTotalPending: d['canViewTotalPending'] ?? _defaultPending,
@@ -139,6 +146,7 @@ class SessionService {
     required bool students,
     required bool fees,
     required bool staff,
+    required bool partners,
     required bool salary,
     required bool pending,
   }) {
@@ -147,6 +155,7 @@ class SessionService {
       'canAccessStudents': students,
       'canAccessFees': fees,
       'canAccessStaff': staff,
+      'canAccessPartners': partners,
       'canViewStaffSalary': salary,
       'canViewTotalPending': pending,
       'updatedAt': DateTime.now().toIso8601String(),
@@ -183,6 +192,7 @@ class SessionService {
       var students = _defaultStudents;
       var fees = _defaultFees;
       var staff = _defaultStaff;
+      var partners = _defaultPartners;
       var salary =
           isSalaryDefaultAllowEmail(normalized) ? true : _defaultSalary;
       var pending = _defaultPending;
@@ -197,6 +207,7 @@ class SessionService {
         students = s['canAccessStudents'] as bool? ?? students;
         fees = s['canAccessFees'] as bool? ?? fees;
         staff = s['canAccessStaff'] as bool? ?? staff;
+        partners = s['canAccessPartners'] as bool? ?? partners;
         salary = s['canViewStaffSalary'] as bool? ?? salary;
         pending = s['canViewTotalPending'] as bool? ?? pending;
         seedDocId = seed.docs.first.id;
@@ -207,6 +218,7 @@ class SessionService {
         'canAccessStudents': students,
         'canAccessFees': fees,
         'canAccessStaff': staff,
+        'canAccessPartners': partners,
         'canViewStaffSalary': salary,
         'canViewTotalPending': pending,
         'createdAt': now,
@@ -222,6 +234,7 @@ class SessionService {
         canAccessStudents: students,
         canAccessFees: fees,
         canAccessStaff: staff,
+        canAccessPartners: partners,
         canViewStaffSalary: salary,
         canViewTotalPending: pending,
       );
