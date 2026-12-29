@@ -23,12 +23,14 @@ class _HomeScreenState extends State<HomeScreen> {
   late final Stream<AppSession?> _sessionStream =
       _sessionService.watchSession();
 
-  /// One module entry on the landing page.
+  /// One module entry on the landing page. [logo] replaces the plain icon
+  /// when a module has its own mark (Partner Management).
   Widget _moduleButton({
     required BuildContext context,
     required IconData icon,
     required String label,
     required Widget destination,
+    Widget? logo,
   }) {
     return SizedBox(
       width: double.infinity,
@@ -37,12 +39,29 @@ class _HomeScreenState extends State<HomeScreen> {
           context,
           MaterialPageRoute(builder: (_) => destination),
         ),
-        icon: Icon(icon),
+        icon: logo ?? Icon(icon),
         label: Text(label),
         style: FilledButton.styleFrom(
           padding: const EdgeInsets.symmetric(vertical: 14),
         ),
       ),
+    );
+  }
+
+  /// Partner Management mark: the handshake icon inside a ringed badge, so
+  /// the module stands out from the plain module icons on the same page.
+  Widget _partnerLogo({double size = 18}) {
+    return Container(
+      width: size + 12,
+      height: size + 12,
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.22),
+        shape: BoxShape.circle,
+        border: Border.all(
+            color: Colors.white.withValues(alpha: 0.65), width: 1.2),
+      ),
+      alignment: Alignment.center,
+      child: Icon(Icons.handshake, size: size, color: Colors.white),
     );
   }
 
@@ -95,6 +114,7 @@ class _HomeScreenState extends State<HomeScreen> {
               icon: Icons.handshake_outlined,
               label: 'Partner Management',
               destination: const PartnerListScreen(),
+              logo: _partnerLogo(),
             ),
         ];
         return Scaffold(

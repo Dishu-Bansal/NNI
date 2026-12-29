@@ -26,6 +26,22 @@ class _AppDrawerState extends State<AppDrawer> {
   late final Stream<AppSession?> _sessionStream =
       _sessionService.watchSession();
 
+  /// Partner Management mark: the handshake icon in a tinted circular badge
+  /// so the module is recognisable in the drawer.
+  Widget _partnerLogo(BuildContext context) {
+    final color = Theme.of(context).colorScheme.primary;
+    return Container(
+      width: 32,
+      height: 32,
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.12),
+        shape: BoxShape.circle,
+      ),
+      alignment: Alignment.center,
+      child: const Icon(Icons.handshake, size: 18, color: Color(0xFF1A3C6E)),
+    );
+  }
+
   /// Signs out with instant feedback: the drawer closes immediately,
   /// failures surface as a message instead of a dead tap, and the stack
   /// resets to the first route so the auth-driven login screen in
@@ -137,7 +153,7 @@ class _AppDrawerState extends State<AppDrawer> {
                 ),
               if (showPartners)
                 ListTile(
-                  leading: const Icon(Icons.handshake_outlined),
+                  leading: _partnerLogo(context),
                   title: const Text('Partner Management'),
                   onTap: () => Navigator.pushReplacement(
                     context,
