@@ -402,10 +402,9 @@ class _PartnerDetailScreenState extends State<PartnerDetailScreen> {
                     style: const TextStyle(
                         fontWeight: FontWeight.w700, fontSize: 13)),
                 Text(
-                  '${s.rollNo.isNotEmpty ? 'Roll ${s.rollNo}  •  ' : ''}'
-                  '${s.fathersName.isNotEmpty ? 'S/O ${s.fathersName}  •  ' : ''}'
                   '${s.course}  •  ${s.college}'
-                  '${s.admissionYear > 0 ? '  •  ${s.admissionYear}' : ''}',
+                  '${s.admissionYear > 0 ? '  •  ${s.admissionYear}' : ''}'
+                  '${s.rollNo.isNotEmpty ? '  •  Roll ${s.rollNo}' : ''}',
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                       fontSize: 11, color: Colors.grey.shade600),
@@ -649,8 +648,8 @@ class _LinkStudentsSheetState extends State<_LinkStudentsSheet> {
     final q = _searchCtrl.text.trim().toLowerCase();
     final list = widget.students.where((s) {
       if (q.isEmpty) return true;
-      return '${s.name} ${s.fathersName} ${s.rollNo} ${s.course} '
-              '${s.college} ${s.admissionYear} ${s.primaryPhone} ${s.hnmcNo}'
+      return '${s.name} ${s.rollNo} ${s.course} ${s.college} '
+              '${s.admissionYear} ${s.primaryPhone} ${s.hnmcNo}'
           .toLowerCase()
           .contains(q);
     }).toList()
@@ -720,7 +719,7 @@ class _LinkStudentsSheetState extends State<_LinkStudentsSheet> {
                 controller: _searchCtrl,
                 onChanged: (_) => setState(() {}),
                 decoration: InputDecoration(
-                  hintText: 'Search by name, father name, roll no, phone',
+                  hintText: 'Search by name, roll no, course, phone',
                   prefixIcon: const Icon(Icons.search),
                   suffixIcon: _searchCtrl.text.isNotEmpty
                       ? IconButton(
@@ -776,28 +775,13 @@ class _LinkStudentsSheetState extends State<_LinkStudentsSheet> {
                             style: const TextStyle(
                                 fontWeight: FontWeight.w600, fontSize: 14),
                           ),
-                          subtitle: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                'Roll No: ${s.rollNo.isEmpty ? '—' : s.rollNo}'
-                                '  •  Father: ${s.fathersName.isEmpty ? '—' : s.fathersName}',
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w600,
-                                    color: Colors.grey.shade700),
-                              ),
-                              const SizedBox(height: 2),
-                              Text(
-                                '${s.course}  •  ${s.college}'
-                                '${s.admissionYear > 0 ? '  •  ${s.admissionYear}' : ''}',
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                    fontSize: 11,
-                                    color: Colors.grey.shade600),
-                              ),
-                            ],
+                          subtitle: Text(
+                            '${s.course}  •  ${s.college}'
+                            '${s.admissionYear > 0 ? '  •  ${s.admissionYear}' : ''}'
+                            '${s.rollNo.isNotEmpty ? '  •  Roll ${s.rollNo}' : ''}',
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                                fontSize: 11, color: Colors.grey.shade600),
                           ),
                         );
                       },
